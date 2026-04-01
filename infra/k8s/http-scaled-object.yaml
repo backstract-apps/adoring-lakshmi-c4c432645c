@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: adoring-lakshmi-c4c432645c-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-8ab084-coll-7a79fb2d863644cf97533e20ea0964cd/ # e.g. /infallible-naveen-... adoring-lakshmi-c4c432645c/
+  scaleTargetRef:
+    name: adoring-lakshmi-c4c432645c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: adoring-lakshmi-c4c432645c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
